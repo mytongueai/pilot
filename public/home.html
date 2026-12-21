@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Pilot</title>
+  <link href="/app.css" rel="stylesheet">
+  <script type="module" src="/home.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/home">Pilot</a>
+    <nav class="nav" aria-label="Owner workspace">
+      <a class="on" href="/home">Home</a>
+      <a href="/leads">Leads</a>
+      <a href="/queues">Queues</a>
+      <a href="/learning">Learning</a>
+      <a href="/settings">Settings</a>
+      <a href="/factory">Factory</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <div><p class="meta">Owner workspace · home</p><h1 id="headline">Today</h1><p class="lede" id="subline">Loading your workspace…</p></div>
+
+    <section class="card" aria-label="Your pinch">
+      <div class="row" style="justify-content:space-between"><h2>This week's pinch</h2><span class="pill" id="pinch-gate"></span></div>
+      <div class="pinches" id="pinch-strip"></div>
+      <p class="small muted" id="pinch-aim"></p>
+    </section>
+
+    <div class="grid2">
+      <section class="card" aria-label="Today">
+        <div class="row" style="justify-content:space-between"><h2>Today · next actions</h2><span class="small muted" id="today-count"></span></div>
+        <div class="list" id="today"></div>
+      </section>
+      <div style="display:grid;gap:14px">
+        <section class="card" aria-label="Gates">
+          <h2>Gates</h2>
+          <div class="gates" id="gates"></div>
+        </section>
+        <section class="card" aria-label="Funnel">
+          <h2>Funnel · this week</h2>
+          <div class="row" id="funnel-totals"></div>
+          <p class="small muted">Counted on our server per post ref. No cookies, no pixels.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+</body>
+</html>

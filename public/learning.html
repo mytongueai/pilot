@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning · Pilot</title>
+  <link href="/app.css" rel="stylesheet">
+  <script type="module" src="/learning.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/home">Pilot</a>
+    <nav class="nav" aria-label="Owner workspace">
+      <a href="/home">Home</a>
+      <a href="/leads">Leads</a>
+      <a href="/queues">Queues</a>
+      <a class="on" href="/learning">Learning</a>
+      <a href="/settings">Settings</a>
+      <a href="/factory">Factory</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <div><p class="meta">Owner workspace · weekly learning note</p><h1>What worked. <em>What to test next.</em></h1><p class="lede">Observational only: zeros shown, small samples stay small, no causation claimed.</p></div>
+    <section class="card" aria-label="This week">
+      <h2>This week</h2>
+      <p id="learning-note" style="margin:0;font-size:15px;line-height:1.5">Loading…</p>
+      <div class="gates" id="learning-gates"></div>
+    </section>
+    <section class="card" aria-label="Funnel per post">
+      <h2>Funnel per post</h2>
+      <div id="funnel"><p class="empty">Loading…</p></div>
+      <p class="small muted">Counted on our server: views, clicks, consented signups per ref. No cookies, no pixels. "—" means no clicks to divide by, not zero.</p>
+    </section>
+    <section class="card" aria-label="Next test">
+      <h2>Next test</h2>
+      <p id="next-test" style="margin:0;font-size:14px;line-height:1.5">One experiment at a time: change the hook only, same body and CTA, same channel, 24-hour window.</p>
+    </section>
+  </main>
+</body>
+</html>

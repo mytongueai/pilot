@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campaign · Pilot Dispatch</title>
+  <link href="/campaign.css" rel="stylesheet">
+  <script type="module" src="/campaign.js"></script>
+</head>
+<body>
+  <div id="campaign-v42" data-run-id="">
+    <header class="campaign-header">
+      <div class="campaign-brand">
+        <a class="campaign-logo" href="/campaign" aria-label="Pilot Dispatch campaign home">
+          <span class="campaign-logo-mark" aria-hidden="true"></span>
+          <span><strong>Pilot</strong><small>Dispatch · Campaign</small></span>
+        </a>
+      </div>
+      <nav class="campaign-tabs" role="tablist" aria-label="Campaign modes">
+        <button type="button" role="tab" id="campaign-tab-command" data-mode="command" aria-selected="true" aria-controls="campaign-panel-command" tabindex="0">Command</button>
+        <button type="button" role="tab" id="campaign-tab-focus" data-mode="focus" aria-selected="false" aria-controls="campaign-panel-focus" tabindex="-1">Focus</button>
+        <button type="button" role="tab" id="campaign-tab-review" data-mode="review" aria-selected="false" aria-controls="campaign-panel-review" tabindex="-1">Review</button>
+        <button type="button" role="tab" id="campaign-tab-swarm" data-mode="swarm" aria-selected="false" aria-controls="campaign-panel-swarm" tabindex="-1">Swarm</button>
+      </nav>
+      <div class="campaign-header-status">
+        <span class="campaign-badge" id="campaign-status-badge" data-status="WAITING" role="status">WAITING</span>
+        <span class="campaign-replay-status" id="campaign-replay-status" role="status" aria-live="polite" hidden>REPLAY · read-only</span>
+        <button type="button" class="campaign-btn campaign-btn-small" id="campaign-replay-toggle">Replay history</button>
+        <button type="button" class="campaign-btn campaign-btn-small" id="campaign-return-live" hidden>Return to live</button>
+      </div>
+    </header>
+
+    <div class="campaign-replay-bar" id="campaign-replay-bar" role="region" aria-label="Replay controls" hidden>
+      <strong>REPLAY · READ-ONLY</strong>
+      <button type="button" class="campaign-btn campaign-btn-small" id="campaign-replay-prev">← Previous event</button>
+      <input type="range" id="campaign-replay-range" min="1" max="1" step="1" value="1" aria-label="Replay event cursor">
+      <button type="button" class="campaign-btn campaign-btn-small" id="campaign-replay-next">Next event →</button>
+      <span class="campaign-replay-count" id="campaign-replay-count">Event 0 of 0</span>
+      <span class="muted small" id="campaign-replay-note">Recorded live events only. Live-tail artifacts are hidden until you return to live. No changes can be made in replay.</span>
+    </div>
+
+    <div class="campaign-shell">
+      <div class="campaign-runbar" id="campaign-runbar" aria-label="Campaign run identity"></div>
+      <div id="campaign-role-rail" class="campaign-role-rail" aria-label="Logical leadership roles"></div>
+
+      <main>
+        <section id="campaign-panel-command" role="tabpanel" aria-labelledby="campaign-tab-command" tabindex="0">
+          <div class="campaign-hero">
+            <p class="campaign-eyebrow" id="campaign-command-eyebrow">Pilot self-launch</p>
+            <h1 id="campaign-command-title">One campaign. One coordinated team.</h1>
+            <p class="campaign-sub" id="campaign-command-sub">Follow one persisted run from research through exact founder approval. Every status, source and artifact below comes from the existing run ledger; missing and blocked states stay visible.</p>
+          </div>
+
+          <div id="campaign-active-work" class="campaign-active-work" role="status" aria-live="polite"></div>
+
+          <section class="campaign-start" id="campaign-start" aria-labelledby="campaign-start-title"></section>
+
+          <section aria-labelledby="campaign-rooms-title">
+            <div class="campaign-section-head">
+              <h2 id="campaign-rooms-title">Campaign workspaces</h2>
+              <span class="meta" id="campaign-rooms-meta">Six grouped role workspaces · one run</span>
+            </div>
+            <div class="campaign-rooms-wrap">
+              <div id="campaign-rooms" class="campaign-rooms"></div>
+            </div>
+          </section>
+
+          <section aria-labelledby="campaign-deliverables-title">
+            <div class="campaign-section-head">
+              <h2 id="campaign-deliverables-title">Campaign deliverables</h2>
+              <span class="meta" id="campaign-deliverables-meta">Actual files and revisions</span>
+            </div>
+            <div id="campaign-deliverable-strip" class="campaign-deliverable-strip"></div>
+          </section>
+        </section>
+
+        <section id="campaign-panel-focus" role="tabpanel" aria-labelledby="campaign-tab-focus" tabindex="0" hidden>
+          <div class="campaign-hero">
+            <p class="campaign-eyebrow" id="campaign-focus-eyebrow">Active work · Focus</p>
+            <h1 id="campaign-focus-title">Research Lab</h1>
+            <p class="campaign-sub" id="campaign-focus-subtitle">Inspect the actual stage, evidence, decisions and artifacts for this run.</p>
+          </div>
+          <div class="campaign-focus-layout">
+            <aside id="campaign-stage-rail" class="campaign-stage-rail" aria-label="Campaign workflow stages"></aside>
+            <section id="campaign-stage-panel" class="campaign-stage-panel" aria-live="polite"></section>
+            <aside id="campaign-inspector" class="campaign-inspector" aria-label="Evidence and decision inspector"></aside>
+          </div>
+        </section>
+
+        <section id="campaign-panel-review" role="tabpanel" aria-labelledby="campaign-tab-review" tabindex="0" hidden>
+          <div class="campaign-hero">
+            <p class="campaign-eyebrow">Campaign Review Desk · Exact revisions</p>
+            <h1 id="campaign-review-title">Campaign Review Desk</h1>
+            <p class="campaign-sub" id="campaign-review-subtitle">Inspect the five channel-ready deliverables, open full details, edit or download exact artifacts, and record per-item review decisions. Final package approval is separate from publication and only available when the backend reports the package ready.</p>
+          </div>
+          <div class="campaign-review-layout">
+            <aside id="campaign-review-rail" class="campaign-stage-rail" aria-label="Campaign workflow stages"></aside>
+            <div id="campaign-review" class="campaign-review"></div>
+          </div>
+        </section>
+
+        <section id="campaign-panel-swarm" role="tabpanel" aria-labelledby="campaign-tab-swarm" tabindex="0" hidden>
+          <div class="campaign-hero">
+            <p class="campaign-eyebrow">Agent collaboration · The Swarm</p>
+            <h1 id="campaign-swarm-title">One campaign. A swarm of specialists.</h1>
+            <p class="campaign-sub" id="campaign-swarm-subtitle">Each role works its own piece, hands it to the next, and the Founder approves the exact output. Every card, visit, cursor and line below comes from the run's persisted events, the exact board revision and the existing quality gate.</p>
+          </div>
+          <div class="swarm-layout">
+            <div class="swarm-canvas-wrap" id="campaign-swarm-shell">
+              <div class="swarm-toolbar">
+                <button type="button" class="campaign-btn campaign-btn-small" id="campaign-swarm-play">Play recorded run</button>
+                <button type="button" class="campaign-btn campaign-btn-small" id="campaign-swarm-pause" hidden>Pause</button>
+                <button type="button" class="campaign-btn campaign-btn-small" id="campaign-swarm-live" hidden>Return to live</button>
+                <span class="swarm-mode" id="campaign-swarm-mode" role="status" aria-live="polite">Live · follows the real run</span>
+                <span class="swarm-zoom-group" role="group" aria-label="Canvas zoom">
+                  <button type="button" class="campaign-btn campaign-btn-small" id="campaign-swarm-zoom-out" aria-label="Zoom out">−</button>
+                  <span class="swarm-zoom" id="campaign-swarm-zoom" role="status" aria-live="polite">100%</span>
+                  <button type="button" class="campaign-btn campaign-btn-small" id="campaign-swarm-zoom-in" aria-label="Zoom in">+</button>
+                  <button type="button" class="campaign-btn campaign-btn-small" id="campaign-swarm-zoom-reset">Reset view</button>
+                </span>
+                <button type="button" class="campaign-btn campaign-btn-small" id="campaign-swarm-plan" aria-pressed="false">Launch plan</button>
+                <button type="button" class="campaign-btn campaign-btn-small" id="campaign-swarm-arrange" hidden>By platform</button>
+                <button type="button" class="campaign-btn campaign-btn-small" id="campaign-swarm-kit">Download launch kit</button>
+                <button type="button" class="campaign-btn campaign-btn-small" id="campaign-swarm-fullscreen" aria-pressed="false">Full screen</button>
+              </div>
+              <div class="swarm-legend" id="campaign-swarm-legend" aria-label="Agent legend"></div>
+              <p class="swarm-hint" id="campaign-swarm-hint">Drag or Space + drag to pan · Ctrl/⌘ + scroll to zoom · + / − / 0 when the canvas is focused</p>
+              <div class="swarm-viewport" id="campaign-swarm" tabindex="0" role="region" aria-label="Agent collaboration canvas"></div>
+              <p class="swarm-bottombar" id="campaign-swarm-status" role="status" aria-live="polite"></p>
+            </div>
+            <aside class="swarm-side">
+              <section class="swarm-panel" aria-labelledby="campaign-swarm-stream-title">
+                <h2 id="campaign-swarm-stream-title">Live activity</h2>
+                <ul class="swarm-stream" id="campaign-swarm-stream"></ul>
+              </section>
+              <section class="swarm-panel" aria-labelledby="campaign-swarm-stages-title">
+                <h2 id="campaign-swarm-stages-title">Stages</h2>
+                <div class="swarm-stages" id="campaign-swarm-stages"></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="campaign-footer">
+      Private owner workspace · No automatic publication, spend or send · <a href="/links-admin">Links</a> · <a href="/factory">Open classic Growth Factory</a> · <a href="/#review">Open classic review queue</a>
+    </footer>
+    <div id="campaign-swarm-lightbox" class="swarm-lightbox" role="dialog" aria-modal="true" aria-label="Platform frame preview" hidden></div>
+    <div id="campaign-toast" class="campaign-toast" role="status" aria-live="polite" hidden></div>
+  </div>
+</body>
+</html>

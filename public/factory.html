@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Growth Factory · Pilot</title>
+  <link href="/styles.css" rel="stylesheet">
+  <link href="/swarm.css" rel="stylesheet">
+  <script type="module" src="/factory.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Pilot</a>
+    <nav class="topnav" aria-label="Workspace links">
+      <a class="text-link" href="/">Campaign workspace</a>
+      <a class="text-link" href="/demo">View sample <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <div class="layout">
+    <aside class="rail">
+      <nav aria-label="Workspace">
+        <a href="/"><span aria-hidden="true">◈</span> Campaign</a>
+        <a class="current" href="/factory"><span aria-hidden="true">✦</span> Growth Factory</a>
+        <a href="/#profile"><span aria-hidden="true">◉</span> Profile</a>
+        <a href="/#review"><span aria-hidden="true">▤</span> Review</a>
+        <a href="/#learn"><span aria-hidden="true">↗</span> Learn</a>
+      </nav>
+      <div class="rail-footer"><span class="status-dot"></span> Private owner workspace</div>
+    </aside>
+    <main class="workspace">
+      <section class="hero" aria-labelledby="factory-title">
+        <div>
+          <p class="eyebrow">Growth Factory</p>
+          <h1 id="factory-title">Evidence before the campaign.</h1>
+          <p>Select a commercial objective and watch nine real stages run. Founder inputs, retrieved excerpts, hypotheses and recommendations stay labeled. Generation is deterministic and offline; sources are retrieved only by the server from explicit allowed URLs.</p>
+        </div>
+        <div class="hero-steps" aria-label="Factory steps">
+          <a href="#start"><span class="step-swatch">1</span> Set objective and sources</a>
+          <a href="#strategy"><span class="step-swatch">2</span> Review stages and evidence</a>
+          <a href="#strategy"><span class="step-swatch">3</span> Select, revise, approve</a>
+        </div>
+      </section>
+
+      <section class="panel" id="profile-summary" aria-labelledby="profile-summary-title">
+        <div class="section-head">
+          <div><p class="eyebrow">Source snapshot</p><h2 id="profile-summary-title">Founder profile</h2></div>
+          <span class="pill" id="profile-pill">Loading</span>
+        </div>
+        <div id="profile-detail" class="muted">Loading the confirmed profile…</div>
+      </section>
+
+      <section class="panel" id="start" aria-labelledby="start-title">
+        <div class="section-head">
+          <div><p class="eyebrow">New strategy run</p><h2 id="start-title">Start a Growth Factory run</h2></div>
+          <span class="pill">Deterministic · no model calls</span>
+        </div>
+        <form id="strategy-form">
+          <div class="form-grid">
+            <label>Commercial objective
+              <select name="objective" required>
+                <option value="paying-customers">Paying customers</option>
+                <option value="validate-demand">Validate demand</option>
+                <option value="launch-product">Launch product</option>
+                <option value="founder-authority">Founder authority</option>
+              </select>
+            </label>
+            <label>Call to action<input name="cta" required maxlength="48" placeholder="Request beta access."></label>
+          </div>
+          <label>Founder note<textarea name="note" required maxlength="3500" rows="4" placeholder="What did you notice while building or talking to customers?"></textarea></label>
+          <label>Offer (optional)<input name="offer" maxlength="240" placeholder="What are you offering, and at what stage?"></label>
+          <label>Explicit public source URLs (one per line, up to 5)
+            <textarea name="sources" rows="3" placeholder="https://docs.fireworks.ai/nexus/quickstart"></textarea>
+          </label>
+          <p class="muted small">Allowed hosts: docs.fireworks.ai, ultra-fast-buildathon.fireworks.ai, lrnrai.com (plus configured extra hosts). Only these explicit URLs are fetched server-side with IPv4 validation and no redirects. The browser never fetches them. No search, cookies, secrets or spend.</p>
+          <button type="submit" id="start-button">Start strategy</button>
+          <p class="form-status" role="status" id="strategy-message"></p>
+        </form>
+      </section>
+
+      <section class="swarm-panel" id="swarm-section" aria-labelledby="swarm-title">
+        <div class="swarm-head">
+          <div>
+            <p class="eyebrow swarm-eyebrow">THE SWARM · Event-driven pipeline</p>
+            <h2 id="swarm-title">Watch the Growth Factory assemble.</h2>
+            <p class="swarm-sub">Every stage, source retrieval and artifact below is drawn from persisted run events. The browser observes the server's pipeline and never visits external pages.</p>
+          </div>
+          <div class="swarm-status state-empty" id="swarm-status" role="status" aria-live="polite">No run selected</div>
+        </div>
+        <div class="swarm-toolbar" id="swarm-toolbar" role="toolbar" aria-label="Pipeline world controls"></div>
+        <div class="swarm-viewport" id="swarm" tabindex="0" role="region" aria-label="Interactive Growth Factory pipeline world" aria-describedby="swarm-hint">
+          <div class="swarm-world" id="swarm-world"></div>
+          <div class="swarm-focus-pointer" id="swarm-focus" aria-hidden="true" hidden>Pipeline focus</div>
+          <div class="swarm-empty" id="swarm-empty" hidden></div>
+        </div>
+        <div class="swarm-foot">
+          <p class="swarm-hint" id="swarm-hint">Drag or swipe horizontally to pan, or use the pan controls. Arrow keys pan, + / − zoom, 0 resets. Presentation controls are local only and never change backend records.</p>
+          <div class="swarm-legend" aria-label="Dependency edge legend">
+            <span><i class="edge-key edge-process"></i>Documented process step</span>
+            <span><i class="edge-key edge-evidence"></i>Source → evidence step</span>
+            <span><i class="edge-key edge-ref"></i>Explicit sourceRef (not claim verification)</span>
+          </div>
+        </div>
+        <p class="swarm-notice" id="swarm-notice" role="status" hidden></p>
+      </section>
+
+      <section class="panel" id="opportunity-panel" aria-labelledby="opportunity-title" hidden>
+        <div class="section-head">
+          <div><p class="eyebrow">Private owner evaluation</p><h2 id="opportunity-title">Opportunity &amp; commercial outcome</h2></div>
+          <span class="pill" id="opportunity-status">Context only</span>
+        </div>
+        <p class="muted small" id="opportunity-intro">One primary opportunity per strategy. Retrieved sources support product or timing context only; founder evidence and qualification stay explicit.</p>
+        <div id="opportunity-body"></div>
+        <p class="form-status" role="status" id="opportunity-message"></p>
+      </section>
+
+      <section class="panel" id="runs" aria-labelledby="runs-title">
+        <div class="section-head">
+          <div><p class="eyebrow">Saved runs</p><h2 id="runs-title">Strategy runs</h2></div>
+        </div>
+        <div id="run-list"><p class="muted">Start a strategy to see persisted run events here.</p></div>
+      </section>
+
+      <section class="panel" id="strategy" aria-labelledby="strategy-title" hidden>
+        <div class="section-head">
+          <div><p class="eyebrow" id="strategy-eyebrow">Strategy</p><h2 id="strategy-title">Run detail</h2></div>
+          <span class="pill" id="strategy-status">Running</span>
+        </div>
+        <div id="strategy-meta" class="meta-grid"></div>
+        <p id="tentative-note" class="notice" hidden></p>
+        <p id="replay-lock-note" class="notice small" hidden></p>
+        <div class="factory-actions">
+          <button type="button" id="approve-strategy">Approve selected strategy</button>
+          <button type="button" id="cancel-strategy" class="secondary" hidden>Cancel active run</button>
+          <a class="text-link" id="review-link" href="/#review" hidden>Open existing review queue →</a>
+          <span class="form-status" role="status" id="action-message"></span>
+        </div>
+        <div class="factory-grid">
+          <div>
+            <h3>Stages</h3>
+            <ol class="stage-list" id="stage-list"></ol>
+          </div>
+          <div class="evidence-panel" id="evidence-panel" aria-live="polite">
+            <h3 id="evidence-title">Companion evidence panel</h3>
+            <p class="muted" id="evidence-intro">Select a stage to inspect its artifact, labels and sources.</p>
+            <div id="evidence-body"></div>
+          </div>
+        </div>
+        <details id="event-details">
+          <summary>Persisted run events</summary>
+          <ol id="event-list" class="event-log"></ol>
+        </details>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilot · early access</title>
+  <link href="/styles.css" rel="stylesheet">
+  <link href="/page.css" rel="stylesheet">
+  <script type="module" src="/beta.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">π</span>Pilot</a></header>
+  <main class="standalone beta">
+    <section class="panel">
+      <p class="eyebrow">Pilot · early access</p>
+      <h1>You shipped it. Nobody came.</h1>
+      <p>Send one founder note. I build one campaign from it, you approve every exact word, and every post gets a tracked link so you can see which one brought the customer.</p>
+    </section>
+    <section class="panel" aria-labelledby="offer-title">
+      <p class="eyebrow">Founding offer</p>
+      <h2 id="offer-title">Founding Builder review</h2>
+      <p class="lp-price">$99 / month</p>
+      <p class="lp-terms">5 founding seats · closes Sunday Dec 20, midnight PT · 14-day refund · cancel anytime</p>
+      <ul class="lp-offer-list">
+        <li>One campaign built from your founder note: X, LinkedIn, Instagram, carousel, blog.</li>
+        <li>Every exact word waits for your approval. Nothing posts itself.</li>
+        <li>A 30-minute review call and a next-step sheet.</li>
+        <li>Replies measured, and the next bet picked with you.</li>
+      </ul>
+      <p><a class="text-link" id="offer-link" href="/p/pilot">See the receipt and the full offer</a></p>
+    </section>
+    <section class="panel" aria-labelledby="request-title">
+      <p class="eyebrow">Request early access</p>
+      <h2 id="request-title">Leave your email</h2>
+      <p class="muted">I reply to every request with a time for the review.</p>
+      <form id="beta-form">
+        <label>Email address<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+        <label class="check"><input type="checkbox" name="consent" required> I agree to be contacted about Pilot early access.</label>
+        <button type="submit">Request access</button>
+        <p class="form-status" id="beta-status" role="status"></p>
+      </form>
+      <p class="muted small">No guarantees of access, leads or revenue. Nothing posts automatically.</p>
+    </section>
+  </main>
+</body>
+</html>

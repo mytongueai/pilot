@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Queues · Pilot</title>
+  <link href="/app.css" rel="stylesheet">
+  <script type="module" src="/queues.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/home">Pilot</a>
+    <nav class="nav" aria-label="Owner workspace">
+      <a href="/home">Home</a>
+      <a href="/leads">Leads</a>
+      <a class="on" href="/queues">Queues</a>
+      <a href="/learning">Learning</a>
+      <a href="/settings">Settings</a>
+      <a href="/factory">Factory</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <div><p class="meta">Owner workspace · queues</p><h1>Everything waiting for your hand. <em>One page.</em></h1><p class="lede">Drafts only. Pilot writes; you send. Each item is copy, mark sent, next action.</p></div>
+    <div class="tabs" id="q-tabs" role="tablist" aria-label="Queues">
+      <button class="tab" role="tab" data-q="email" aria-selected="true">Email</button>
+      <button class="tab" role="tab" data-q="text" aria-selected="false">Text / DM</button>
+      <button class="tab" role="tab" data-q="alert" aria-selected="false">Alerts</button>
+      <button class="tab" role="tab" data-q="publish" aria-selected="false">Publish</button>
+      <button class="tab" role="tab" data-q="booking" aria-selected="false">Booking</button>
+    </div>
+    <section class="card"><div class="list" id="queue-list" aria-live="polite"></div></section>
+  </main>
+  <div class="toast" id="toast"></div>
+</body>
+</html>

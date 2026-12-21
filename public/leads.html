@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leads · Pilot</title>
+  <link href="/leads.css" rel="stylesheet">
+  <script type="module" src="/leads.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Pilot</a>
+    <span class="eyebrow">Lead queue · owner only</span>
+  </header>
+  <main class="shell">
+    <section class="card list-card" aria-label="Next actions">
+      <div class="head">
+        <h1>Next actions</h1>
+        <span class="muted" id="queue-date"></span>
+      </div>
+      <div id="lead-list" class="lead-list" aria-live="polite"></div>
+    </section>
+
+    <section class="card detail-card" id="lead-detail" aria-label="Lead detail">
+      <p class="muted" id="detail-empty">Pick a lead to see its timeline and the next message.</p>
+      <div id="detail-body" hidden>
+        <div class="head">
+          <h2 id="detail-name"></h2>
+          <span class="pill" id="detail-status"></span>
+        </div>
+        <p class="muted small" id="detail-meta"></p>
+        <p class="next" id="detail-next"></p>
+        <ol class="timeline" id="detail-timeline"></ol>
+        <div class="actions">
+          <button class="btn primary" id="draft-reply" type="button">Draft reply</button>
+          <span class="muted small" id="kit-status" role="status"></span>
+        </div>
+        <div id="kit-output" class="kit" hidden></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

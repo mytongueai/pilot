@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilot</title>
+  <link href="/styles.css" rel="stylesheet">
+  <script type="module" src="/workspace.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Pilot</a>
+    <a class="text-link" href="/demo">View sample <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="layout">
+    <aside class="rail">
+      <nav aria-label="Workspace">
+        <a class="current" href="#campaign"><span aria-hidden="true">◈</span> Campaign</a>
+        <a href="/factory"><span aria-hidden="true">✦</span> Growth Factory</a>
+        <a href="#profile"><span aria-hidden="true">◉</span> Profile</a>
+        <a href="#library"><span aria-hidden="true">▧</span> Library</a>
+        <a href="#review"><span aria-hidden="true">▤</span> Review</a>
+        <a href="#learn"><span aria-hidden="true">↗</span> Learn</a>
+      </nav>
+      <div class="rail-footer"><span class="status-dot"></span> Local workspace</div>
+    </aside>
+    <main class="workspace">
+      <section class="hero" id="campaign" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Campaign workspace</p>
+          <h1 id="hero-title">One founder note.<br>One growth experiment.</h1>
+          <p>Shape a sourced story for X, LinkedIn and TikTok. Test the opening and review each draft before exporting.</p>
+        </div>
+        <div class="hero-steps" aria-label="Campaign steps">
+          <a href="#profile"><span class="step-swatch">✓</span> Confirm your source</a>
+          <a href="#compose"><span class="step-swatch">✦</span> Draft the campaign</a>
+          <a href="#review"><span class="step-swatch">→</span> Review and export</a>
+        </div>
+      </section>
+      <div class="editor-grid">
+        <section class="panel" id="profile" aria-labelledby="profile-title">
+          <div class="section-head">
+            <div><p class="eyebrow">Source material</p><h2 id="profile-title">Product profile</h2></div>
+            <span class="pill" id="profile-status">Needs source</span>
+          </div>
+          <form id="profile-form">
+            <div class="form-grid">
+              <label>Product<input name="product" required maxlength="80" placeholder="Pilot"></label>
+              <label>Audience<input name="audience" required maxlength="140" placeholder="Founders preparing a launch"></label>
+            </div>
+            <label>Founder voice<input name="voice" required maxlength="150" placeholder="Direct, practical, curious"></label>
+            <label>Supporting URL<input name="sourceUrl" required maxlength="1600" type="url" placeholder="https://your-product.com"></label>
+            <label>Supported claim<textarea name="claim" required maxlength="155" rows="2" placeholder="One fact the source supports"></textarea></label>
+            <label class="check"><input name="confirmed" type="checkbox" required> I checked that this source supports the claim.</label>
+            <button type="submit">Save profile</button>
+            <p class="form-status" role="status" id="profile-message"></p>
+          </form>
+        </section>
+        <section class="panel" id="compose" aria-labelledby="compose-title">
+          <div class="section-head">
+            <div><p class="eyebrow">Campaign input</p><h2 id="compose-title">Founder note</h2></div>
+            <span class="pill">Offline drafting</span>
+          </div>
+          <form id="campaign-form">
+            <label id="narrative-picker" hidden>Start with a saved narrative<select name="parentId" id="narrative-select"><option value="">New founder note</option></select></label>
+            <label>Your observation<textarea name="note" required maxlength="3500" rows="5" placeholder="What did you notice while building or talking to customers?"></textarea></label>
+            <label>Launch goal<input name="goal" required maxlength="180" placeholder="Find three founders to test the release"></label>
+            <label>Call to action<input name="cta" required maxlength="48" placeholder="Request beta access."></label>
+            <details>
+              <summary>Additional video formats</summary>
+              <label class="check"><input name="video" value="instagram" type="checkbox"> Instagram Reels export</label>
+              <label class="check"><input name="video" value="youtube-shorts" type="checkbox"> YouTube Shorts export</label>
+            </details>
+            <button type="submit" id="generate" disabled>Generate campaign</button>
+            <p class="form-status" role="status" id="campaign-message">Save a confirmed profile to begin.</p>
+          </form>
+        </section>
+      </div>
+      <section class="panel" id="library" aria-labelledby="library-title">
+        <div class="section-head"><div><p class="eyebrow">Saved work</p><h2 id="library-title">Narrative library</h2></div></div>
+        <div id="library-list"><p class="muted">Generate a campaign to save your first narrative and its drafts.</p></div>
+      </section>
+      <section class="panel" id="review" aria-labelledby="review-title">
+        <div class="section-head">
+          <div><p class="eyebrow">Approval queue</p><h2 id="review-title">Review drafts</h2></div>
+          <button type="button" id="export-button" disabled>Export approved</button>
+        </div>
+        <label id="campaign-picker" hidden>Campaign<select id="campaign-select"></select></label>
+        <p id="review-intro" class="muted">Generate a campaign to see two hooks per channel.</p>
+        <p class="form-status" id="review-message" role="status"></p>
+        <div id="exported-copy" hidden></div>
+        <div id="drafts"></div>
+        <details id="approval-history" hidden>
+          <summary>Approval history</summary>
+          <ol id="history-list" class="history-list"></ol>
+        </details>
+      </section>
+      <section class="panel" id="learn" aria-labelledby="learn-title">
+        <div class="section-head">
+          <div><p class="eyebrow">Observations</p><h2 id="learn-title">Learn from the launch</h2></div>
+          <a class="download-link" href="/api/beta/requests.csv" download="growth-lab-beta-requests.csv">Download consented beta requests</a>
+        </div>
+        <p class="muted" id="learning-intro">Export a draft to start recording results.</p>
+        <p class="muted">Owner-only CSV for manual follow-up. Pilot does not send messages.</p>
+        <div id="metrics"></div>
+        <form id="receipt-form" hidden>
+          <h3>Record a published post</h3>
+          <div class="form-grid">
+            <label>Exported draft<select name="variant" id="receipt-variant" required></select></label>
+            <label>Published post URL<input name="url" type="url" placeholder="https://…" required></label>
+            <label>Publication time<input name="publishedAt" type="datetime-local" required></label>
+          </div>
+          <button type="submit" class="secondary">Save publication</button>
+        </form>
+        <form id="observation-form" hidden>
+          <h3>Record a metrics snapshot</h3>
+          <div class="form-grid">
+            <label>Exported draft<select name="variant" id="observation-variant" required></select></label>
+            <label>Published post URL<input name="url" type="url" placeholder="https://…" required></label>
+            <label>Observed at<input name="asOf" type="datetime-local" required></label>
+            <label><span id="exposure-label">Exposure</span><input name="impressions" type="number" min="0" step="1" placeholder="Unknown"></label>
+            <label>Link clicks<input name="clicks" type="number" min="0" step="1" placeholder="Unknown"></label>
+          </div>
+          <button type="submit">Record observation</button>
+        </form>
+        <p class="form-status" id="observation-message" role="status"></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
