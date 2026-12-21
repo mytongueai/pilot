@@ -157,7 +157,7 @@ A prior X announcement was published manually through ChatGPT and Blotato: https
 - No actual measured engagement from an app-generated post has been captured. Results remain pending.
 - No actual public beta opt-in has been verified.
 - No public deployment is claimed. Simulated reverse-proxy headers on loopback are not a public deployment. The actual SSH check failed because the host key changed, and the trusted private-network path timed out. No host-key or access bypass was attempted.
-- Public GitHub visibility, MIT licensing and fresh-clone review are recorded in `submission/EVIDENCE.csv`. Actual registration, entry option and account match, redacted dashboard evidence, human-narrated video and final submission remain pending. Real publishing and submission stay with the owner.
+- Public GitHub visibility, MIT licensing and fresh-clone review are recorded in `submission/EVIDENCE.csv`. The final HackerSquad submission was entered by the owner on December 20, 2026 before the deadline. Actual registration, entry option and account match, redacted dashboard evidence, human-narrated video and per-builder attachments remain the owner's records and are not verified here.
 - Keep synthetic tests separate from measured application runs. Do not substitute one for the other.
 
 ## Human-led launch checklist
