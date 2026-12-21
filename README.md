@@ -134,9 +134,9 @@ This mode is separate from the owner workspace and contains synthetic example da
 
 ## Observed local run and verification
 
-- Real input local run observed at 2026-12-17T07:41:47.289Z (December 16, 2026, 11:41:47 p.m. PST). The input was the launch announcement text supplied in `gtm/COPY.md`. The app generated six offline pending drafts across X, LinkedIn and TikTok. No draft was owner approved, and no post, actual engagement or real beta request occurred. This is a local real-input application result, not measured public traction.
+- Real input local run observed at 2026-12-17T07:41:47.289Z (December 16, 2026, 11:41:47 p.m. PST). The input was the launch announcement text supplied in the private GTM copy, which is not part of this public entry. The app generated six offline pending drafts across X, LinkedIn and TikTok. No draft was owner approved, and no post, actual engagement or real beta request occurred. This is a local real-input application result, not measured public traction.
 - Separately, a synthetic independent Chrome walkthrough and a two localhost listener smoke test passed for the complete flow, including the owner-only contact download and public route denial. Both used synthetic data. Simulated reverse-proxy headers on loopback are not a public deployment.
-- `npm test` passes the full synthetic Node suite (96 tests at this writing) with Node v22.23.0. The suite uses synthetic inputs and temporary SQLite databases and is not a measured application run.
+- `npm test` passes the full synthetic Node suite (82 tests at this writing) with Node v22.23.0. The suite uses synthetic inputs and temporary SQLite databases and is not a measured application run.
 
 ## Development provenance
 
@@ -147,7 +147,7 @@ Nexus CLI v0.12.8 and Codex CLI 0.178.0 were verified. All three genuine complet
 - Nexus task 2 corrected comparable elapsed observation windows and added the regression in `test/learning.test.mjs` in commit `1d4f6d3`. Elapsed 383.409 s, 50 requests, 192,137 uncached input tokens, 3,001,511 cache-read tokens and 36,322 output tokens; billed cost unavailable.
 - Nexus task 3 added the private consented lead export and the founder video runbook in commit `3224884`. Elapsed 133.743 s, 27 requests, 154,660 uncached input tokens, 1,151,785 cache-read tokens and 26,270 output tokens; billed cost unavailable.
 - The current documentation task updated documentation files only. Its Nexus metrics will be captured separately by the operator. No source code or frozen test was changed.
-- Parallel supervisor records are in `NEXUS-EVIDENCE.md` and `NEXUS-BENCHMARK.md`.
+- Parallel supervisor records are kept in the private development repository.
 
 A prior X announcement was published manually through ChatGPT and Blotato: https://x.com/ericofchong/status/2133451297625936270 . It is an external baseline, not Pilot output.
 
@@ -157,7 +157,7 @@ A prior X announcement was published manually through ChatGPT and Blotato: https
 - No actual measured engagement from an app-generated post has been captured. Results remain pending.
 - No actual public beta opt-in has been verified.
 - No public deployment is claimed. Simulated reverse-proxy headers on loopback are not a public deployment. The actual SSH check failed because the host key changed, and the trusted private-network path timed out. No host-key or access bypass was attempted.
-- Actual registration, entry option and account match, redacted dashboard evidence, public GitHub visibility, licensing, fresh-clone review, human-narrated video and final submission remain pending. Real publishing and submission stay with the owner.
+- Public GitHub visibility, MIT licensing and fresh-clone review are recorded in `submission/EVIDENCE.csv`. Actual registration, entry option and account match, redacted dashboard evidence, human-narrated video and final submission remain pending. Real publishing and submission stay with the owner.
 - Keep synthetic tests separate from measured application runs. Do not substitute one for the other.
 
 ## Human-led launch checklist
@@ -175,4 +175,4 @@ A prior X announcement was published manually through ChatGPT and Blotato: https
 
 ## Growth Factory (owner-only)
 
-The private owner workspace includes a Growth Factory at `/factory` (rail link **Growth Factory**). It selects one of four commercial objectives, persists nine stages and real run events, retrieves only explicit allowlisted public HTTPS sources server-side, lets the founder select one of three concepts, revise an assumption and approve a revision-bound strategy, then creates a linked campaign with six reviewable channel drafts through the existing generator. Draft approval stays on the existing revision-bound endpoint; the first draft approval timestamp is stable, and elapsed times, source coverage and validated source receipts are recorded without inventing revenue. Runtime generation is deterministic and offline; no model call, web search, publishing, deployment, dependency or spend is added. See `dev/factory/RUNTIME.md` for the demo case, `GROWTHLAB_SOURCE_HOSTS`, public-only denial and test commands. The original seven-test suite is unchanged; `test/factory.test.mjs` adds two Growth Factory tests and `test/sources.test.mjs` adds three retrieval-guard tests. Opportunity evaluation, owner qualification, the Swarm opportunity node and owner-recorded commercial outcomes are documented in `dev/opportunity/RUNTIME.md`; `test/opportunity.test.mjs` covers the lineage and privacy boundary.
+The private owner workspace includes a Growth Factory at `/factory` (rail link **Growth Factory**). It selects one of four commercial objectives, persists nine stages and real run events, retrieves only explicit allowlisted public HTTPS sources server-side, lets the founder select one of three concepts, revise an assumption and approve a revision-bound strategy, then creates a linked campaign with six reviewable channel drafts through the existing generator. Draft approval stays on the existing revision-bound endpoint; the first draft approval timestamp is stable, and elapsed times, source coverage and validated source receipts are recorded without inventing revenue. Runtime generation is deterministic and offline; no model call, web search, publishing, deployment, dependency or spend is added. The demo case, `GROWTHLAB_SOURCE_HOSTS`, public-only denial and test commands are documented in the private development repository. The original seven-test suite is unchanged; `test/factory.test.mjs` adds two Growth Factory tests and `test/sources.test.mjs` adds three retrieval-guard tests. Opportunity evaluation, owner qualification, the Swarm opportunity node and owner-recorded commercial outcomes are documented in the private development repository; `test/opportunity.test.mjs` covers the lineage and privacy boundary.

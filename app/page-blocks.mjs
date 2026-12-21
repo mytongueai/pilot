@@ -112,7 +112,7 @@ export function buildLandingPage({ profile, strategy = null, board = null, payme
       name: founder,
       initials: founder.split(/\s+/u).map((part) => part[0] ?? "").join("").slice(0, 2).toUpperCase(),
       role: "Founder of Pilot · Founding Builder 001",
-      text: "I built Pilot and ran its first campaign in public. On the review I build your campaign myself, and I am the one on the call.",
+      text: "I built Pilot and announced it in public. On the review I build your campaign myself, and I am the one on the call.",
       link: { text: `@${xHandle} on X`, href: xUrl },
     },
     {

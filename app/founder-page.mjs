@@ -8,7 +8,7 @@ export const FOUNDERS = Object.freeze([
     number: "001",
     name: "Eric Chong",
     initials: "EC",
-    oneLine: "Shipped Pilot and ran its first campaign in public.",
+    oneLine: "Shipped Pilot and announced it in public.",
     product: "Pilot turns one founder note into a launch campaign you approve, post yourself, and measure.",
     liveLabel: "Request early access",
     livePath: "/beta",
